@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net472</TargetFrameworks>
+    <!-- RimWorld 1.7 uses the Waylith/.NET 10 runtime. Keep this aligned with the
+         1.7 project configuration used by GeneticMod in this mod collection. -->
+    <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
     <RootNamespace>DeathrestBiosculptor</RootNamespace>
     <AssemblyName>DeathrestBiosculptor</AssemblyName>
@@ -8,40 +10,29 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <BaseOutputPath>..\Assemblies\</BaseOutputPath>
-    <OutputPath>..\Assemblies\</OutputPath>
-    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
-    <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
-
-    <!-- Override RimWorldDir or RimWorldManagedDir when the game is installed elsewhere. -->
-    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
-    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == ''">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
-    <!-- PipeSystem must come from the installed RimWorld 1.7-compatible VNPE build. -->
-    <PipeSystemAssemblyPath Condition="'$(PipeSystemAssemblyPath)' == ''">$(RimWorldDir)\Mods\Vanilla Nutrient Paste Expanded\Assemblies\PipeSystem.dll</PipeSystemAssemblyPath>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-    <DefineConstants>TRACE;DEBUG</DefineConstants>
-    <Optimize>false</Optimize>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <DefineConstants>TRACE</DefineConstants>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>embedded</DebugType>
     <Optimize>true</Optimize>
-    <DebugSymbols>false</DebugSymbols>
-    <DebugType>none</DebugType>
+    <OutputPath>..\Assemblies\</OutputPath>
+
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <PipeSystemAssemblyPath Condition="'$(PipeSystemAssemblyPath)' == ''">$(RimWorldDir)\Mods\Vanilla Nutrient Paste Expanded\Assemblies\PipeSystem.dll</PipeSystemAssemblyPath>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>$(RimWorldManagedDir)\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(RimWorldManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="PipeSystem">
@@ -51,8 +42,9 @@
   </ItemGroup>
 
   <Target Name="ValidateRimWorld17References" BeforeTargets="ResolveReferences">
-    <Error Condition="!Exists('$(RimWorldManagedDir)\Assembly-CSharp.dll')" Text="RimWorld 1.7 Assembly-CSharp.dll was not found. Set RimWorldDir or RimWorldManagedDir to your RimWorld 1.7 installation." />
-    <Error Condition="!Exists('$(RimWorldManagedDir)\UnityEngine.CoreModule.dll')" Text="UnityEngine.CoreModule.dll was not found in RimWorldManagedDir." />
+    <Error Condition="!Exists('$(RimWorldDir)\Assembly-CSharp.dll')" Text="RimWorld 1.7 Assembly-CSharp.dll was not found in RimWorldDir." />
+    <Error Condition="!Exists('$(RimWorldDir)\UnityStubs.dll')" Text="RimWorld 1.7 UnityStubs.dll was not found in RimWorldDir." />
+    <Error Condition="!Exists('$(RimWorldDir)\Waylith.dll')" Text="RimWorld 1.7 Waylith.dll was not found in RimWorldDir." />
     <Error Condition="!Exists('$(PipeSystemAssemblyPath)')" Text="A RimWorld 1.7-compatible PipeSystem.dll was not found. Set PipeSystemAssemblyPath to the DLL supplied by your installed VNPE version." />
   </Target>
 </Project>
