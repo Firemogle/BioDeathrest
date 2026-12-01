@@ -2,9 +2,9 @@
 <ModMetaData>
   <name>Deathrest Biosculptor Interface</name>
   <author>OpenAI</author>
-  <supportedVersions><li>1.6</li></supportedVersions>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <packageId>OpenAI.DeathrestBiosculptor</packageId>
-  <description>Adds a 3x1 biosculptor interface that attaches to Deathrest Caskets. Each interface can run one biosculptor cycle on the pawn inside the linked casket. Vanilla biosculptor cycles are discovered dynamically, and the project includes an extensible handler system for modded cycles. Optional compatibility with Vanilla Nutrient Paste Expanded is provided through reflection, so VNPE is not required.</description>
+  <description>Adds a 3x1 biosculptor interface that attaches to Deathrest Caskets. Each interface can run one biosculptor cycle on the pawn inside the linked casket. Vanilla biosculptor cycles are discovered dynamically, and the project includes an extensible handler system for modded cycles. Optional compatibility with Vanilla Nutrient Paste Expanded is provided through PipeSystem.</description>
   <modDependencies>
     <li>
       <packageId>Ludeon.RimWorld.Biotech</packageId>
