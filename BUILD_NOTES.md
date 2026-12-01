@@ -1,22 +1,20 @@
-# Deathrest Biosculptor - PipeSystem / Native Loading Revision
+# Deathrest Biosculptor — RimWorld 1.7 build notes
 
-Target: RimWorld 1.6.4850
+Target: RimWorld 1.7 / .NET Framework 4.7.2.
 
-Changes in this revision:
-- Removed the explicit CompDeathrestBindable stackLimit so native Deathrest Capacity is the limiting factor for multiple interfaces.
-- Added the real vanilla Biosculpter cycle component definitions (Medic, Bioregeneration, Age Reversal, Pleasure) so CompBiosculpterPod has native cycle metadata and nutrition requirements.
-- Synchronizes the selected routine to CompBiosculpterPod.currentCycleKey so vanilla nutrition/autoload code knows that 5 nutrition is required.
-- Preserves vanilla Biosculpter nutrition gizmos for manual loading/ejection/autoload, while filtering the vanilla cycle-start controls.
-- Keeps Deathrest as the only operation lifecycle; the custom component starts/completes the selected routine with Deathrest.
-- PipeSystem nutrition now attempts DrawResource first and DrawAmongStorage as a compatibility fallback.
-- Pipe nutrition is pulled while the bound pawn is actively deathresting and below the 5-nutrition reservoir.
+## 1.7 project retarget
+- The project now resolves `Assembly-CSharp.dll` and `UnityEngine.CoreModule.dll` from the RimWorld 1.7 managed directory rather than the repository's old 1.6 reference copies.
+- The PipeSystem reference is configurable through `PipeSystemAssemblyPath` and must point to the assembly supplied by the installed RimWorld 1.7-compatible Vanilla Nutrient Paste Expanded version.
+- The default game path is the standard Steam Windows installation. Override `RimWorldDir` or `RimWorldManagedDir` when needed.
+- The build includes validation errors when required 1.7 references are missing; it will not silently fall back to the old 1.6 Assembly-CSharp reference.
 
-Build notes:
-- This package is source/Studio-ready and includes Assembly-CSharp, Unity GUI modules, PipeSystem and VEF references.
-- The assistant environment does not have the user's Visual Studio/MSBuild installation, so compilation should be performed in Visual Studio 2022 on the user's machine.
+## Existing interface behavior to preserve
+- Native Deathrest binding and capacity remain authoritative.
+- Vanilla Biosculpter nutrition hauling/storage remains the nutrition backend.
+- Five nutrition is required to start a routine.
+- Deathrest controls the session lifecycle; the pawn is not sent through a separate vanilla biosculpter entry session.
+- Existing Medic, Bioregeneration, Age Reversal, and Pleasure handlers remain in place.
+- Optional VNPE nutrient-paste pipe integration remains available.
 
-## Deathrest-only session / nutrition backend revision
-- `CompDeathrestBiosculptorNutrition` no longer runs `CompBiosculpterPod.CompTick`, preventing the vanilla pod session state machine from making the deathrest pawn enter the interface.
-- Its native float-menu options are retained except for Enter/Get-In options, preserving nutrition loading.
-- Reflection helpers now walk the complete inheritance chain, so private fields and methods declared by `CompBiosculpterPod` are reachable from the derived nutrition component.
-- VNPE nutrient-paste pipe amounts are converted from meal units to nutrition using `MealNutrientPaste`'s `Nutrition` stat before feeding the native Biosculpter nutrition store.
+## Verification status
+The project metadata and reference resolution have been retargeted to RimWorld 1.7. This repository's checked-in Assembly-CSharp reference and prior API audit are from RimWorld 1.6.4850; they are historical only and are not evidence of 1.7 API compatibility. A build against the user's actual RimWorld 1.7 and VNPE assemblies is still required. Any compile errors from that build must be corrected before release.
