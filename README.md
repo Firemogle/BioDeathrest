@@ -1,22 +1,26 @@
-# Deathrest Biosculptor Interface — RimWorld 1.6.4850
+# Deathrest Biosculptor Interface — RimWorld 1.7
 
-This revision makes the interface use the vanilla Biosculpter nutrition hauling/storage system while keeping Deathrest as the sole controller of the biosculpting session.
+The interface uses the vanilla Biosculpter nutrition hauling/storage system while keeping Deathrest as the sole controller of the biosculpting session.
 
-## Changes in this revision
-- Native `CompDeathrestBindable` remains responsible for Deathrest binding/capacity.
-- The interface no longer has a Start Biosculpting or Cancel Biosculpting button.
-- The selected routine starts automatically when the natively bound pawn is in Deathrest and the normal biosculpter nutrition reservoir reaches 5 nutrition.
-- The routine ends when its normal biosculpter duration completes, or when the Deathrest session ends first; completion applies the selected effect.
+## Current behavior
+- Native `CompDeathrestBindable` remains responsible for Deathrest binding and capacity.
+- The interface has no independent Start Biosculpting or Cancel Biosculpting button.
+- The selected routine starts automatically when the natively bound pawn is in Deathrest and the biosculpter nutrition reservoir reaches 5 nutrition.
+- The routine ends when its duration completes, or when the Deathrest session ends first; completion applies the selected effect.
 - Default routine is Pleasure.
-- The routine selector is a compact gizmo/drop-down and the selected routine's vanilla biosculpter icon is shown on the gizmo.
-- The building now uses the vanilla `CompBiosculpterPod` storage/hauling component (subclassed only to suppress the native cycle gizmos).
-- The building exposes `ITab_BiosculpterNutritionStorage` and vanilla-style nutrition storage settings, so normal haulers can automatically load eligible food.
-- Nutrition is liquified and consumed through the native biosculpter component rather than the previous adjacent-food loader.
-- The green `BiosculpterPod_Operating` effect remains active while the routine is running.
+- The routine selector uses the selected routine's biosculpter icon.
+- The building uses the vanilla `CompBiosculpterPod` storage/hauling component as a nutrition backend, while suppressing the native cycle controls and pawn-entry options.
+- The building exposes `ITab_BiosculpterNutritionStorage` and vanilla-style nutrition storage settings, so normal haulers can load eligible food.
+- Nutrition is liquified and consumed through the native biosculpter component.
+- The `BiosculpterPod_Operating` effect remains active while a routine is running.
 
 ## Nutrient-pipe compatibility
-This revision intentionally does not pretend to implement VNPE PipeSystem without the VNPE/VEF assemblies. The normal vanilla biosculpter autoload/storage path is implemented now. Native PipeSystem support can be added against the exact VNPE/VEF build once those assemblies are available.
+When Vanilla Nutrient Paste Expanded is installed, the PipeSystem connector can draw from its nutrient-paste network and transfer the equivalent nutrition into the native biosculpter reservoir. The project must be built against the PipeSystem assembly shipped with the installed RimWorld 1.7-compatible VNPE version.
 
+## Building
+- Target framework: .NET Framework 4.7.2.
+- Game references: RimWorld 1.7 `Assembly-CSharp.dll` and `UnityEngine.CoreModule.dll` from `RimWorldWin64_Data/Managed`.
+- PipeSystem reference: the RimWorld 1.7-compatible `PipeSystem.dll` from VNPE.
+- The project defaults to the standard Steam installation path. Override `RimWorldDir`, `RimWorldManagedDir`, or `PipeSystemAssemblyPath` in Visual Studio/MSBuild if your installation differs.
 
-## VNPE / PipeSystem integration
-This revision references the supplied PipeSystem.dll and adds a `PipeSystem.CompProperties_Resource` connector using VNPE's `VNPE_NutrientPasteNet` when Vanilla Nutrient Paste Expanded is installed. During a Deathrest session, if the native Biosculpter nutrition storage is short, the interface withdraws the required amount from the connected nutrient-paste network and places it into the same native Biosculpter nutrition reservoir before starting the cycle. The existing vanilla Biosculpter food autoload/storage behavior remains enabled.
+The source and project are retargeted for 1.7, but a successful compile against the actual 1.7 game and VNPE assemblies is still required before the build can be considered verified.
