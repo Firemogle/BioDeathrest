@@ -7,7 +7,10 @@
     <baseCost>1800</baseCost>
     <researchViewX>6</researchViewX>
     <researchViewY>0</researchViewY>
-    <prerequisites><li>Biosculpting</li><li>Deathrest</li></prerequisites>
+    <prerequisites>
+      <li>Biosculpting</li>
+      <li>Deathrest</li>
+    </prerequisites>
     <tags><li>MultiAnalyzer</li></tags>
   </ResearchProjectDef>
 </Defs>

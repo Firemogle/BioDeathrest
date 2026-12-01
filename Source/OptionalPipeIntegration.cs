@@ -1,73 +1,40 @@
-using System;
-using System.Reflection;
 using PipeSystem;
+using RimWorld;
 using Verse;
 
 namespace DeathrestBiosculptor
 {
     public static class OptionalPipeIntegration
     {
-        public static float TryPullNutrition(Thing parent, float amount)
+        // VNPE_NutrientPasteNet is a meal-based resource network. Its PipeNet
+        // amount is measured in nutrient-paste meals, while Biosculpter nutrition
+        // is measured in nutrition units. A nutrient-paste meal supplies the
+        // Nutrition stat of MealNutrientPaste (normally 0.9).
+        public static float TryPullNutrition(Thing parent, float nutritionAmount)
         {
-            if (parent == null || amount <= 0f) return 0f;
+            if (parent == null || nutritionAmount <= 0f) return 0f;
+
             CompResource resource = parent.TryGetComp<CompResource>();
             if (resource == null || resource.PipeNet == null) return 0f;
 
-            object net = resource.PipeNet;
-            float drawn = InvokeDraw(net, "DrawResource", amount);
-            if (drawn > 0f) return drawn;
-            return InvokeDraw(net, "DrawAmongStorage", amount);
-        }
-
-        public static bool IsConnected(Thing parent)
-        {
-            if (parent == null) return false;
-            CompResource resource = parent.TryGetComp<CompResource>();
-            return resource != null && resource.PipeNet != null;
-        }
-
-        private static float InvokeDraw(object net, string methodName, float amount)
-        {
-            foreach (MethodInfo method in net.GetType().GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+            float nutritionPerMeal = 0.9f;
+            ThingDef paste = DefDatabase<ThingDef>.GetNamedSilentFail("MealNutrientPaste");
+            if (paste != null)
             {
-                if (method.Name != methodName) continue;
-                ParameterInfo[] ps = method.GetParameters();
-                object[] args = new object[ps.Length];
-                bool usable = true;
-                int floatInputs = 0;
-                for (int i = 0; i < ps.Length; i++)
-                {
-                    Type t = ps[i].ParameterType;
-                    if (t.IsByRef)
-                    {
-                        Type et = t.GetElementType();
-                        if (et == typeof(float)) args[i] = 0f;
-                        else if (et == typeof(double)) args[i] = 0d;
-                        else { usable = false; break; }
-                    }
-                    else if (t == typeof(float)) { args[i] = amount; floatInputs++; }
-                    else if (t == typeof(double)) { args[i] = (double)amount; floatInputs++; }
-                    else if (t == typeof(bool)) args[i] = true;
-                    else if (!t.IsValueType) args[i] = null;
-                    else { usable = false; break; }
-                }
-                if (!usable || floatInputs == 0) continue;
                 try
                 {
-                    object result = method.Invoke(net, args);
-                    float drawn = result is float f ? f : result is double d ? (float)d : 0f;
-                    for (int i = 0; i < ps.Length; i++)
-                    {
-                        if (!ps[i].ParameterType.IsByRef) continue;
-                        Type et = ps[i].ParameterType.GetElementType();
-                        if (et == typeof(float) && args[i] is float of) drawn = Math.Max(drawn, of);
-                        else if (et == typeof(double) && args[i] is double od) drawn = Math.Max(drawn, (float)od);
-                    }
-                    if (drawn > 0f) return drawn;
+                    nutritionPerMeal = paste.GetStatValueAbstract(StatDefOf.Nutrition);
+                    if (nutritionPerMeal <= 0f) nutritionPerMeal = 0.9f;
                 }
-                catch { }
+                catch { nutritionPerMeal = 0.9f; }
             }
-            return 0f;
+
+            float mealsWanted = nutritionAmount / nutritionPerMeal;
+            float drawnMeals;
+            resource.PipeNet.DrawAmongStorage(mealsWanted, out drawnMeals, null, true);
+            if (drawnMeals <= 0f) return 0f;
+
+            return drawnMeals * nutritionPerMeal;
         }
     }
 }

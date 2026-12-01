@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-  <!-- PipeSystem integration is declared directly on the building when VNPE is installed. -->
+  <!-- Reserved for exact VNPE/VEF PipeSystem integration. This revision uses
+       the vanilla Biosculpter nutrition hauling/storage path and intentionally
+       does not inject guessed PipeSystem component types. -->
 </Patch>

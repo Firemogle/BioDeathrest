@@ -1,0 +1,7 @@
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\DeathrestBiosculpter\Assemblies\DeathrestBiosculptor.dll
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\DeathrestBiosculpter\Assemblies\DeathrestBiosculptor.pdb
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\DeathrestBiosculpter\Source\obj\Debug\DeathrestBiosculptor.csproj.AssemblyReference.cache
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\DeathrestBiosculpter\Source\obj\Debug\DeathrestBiosculptor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\DeathrestBiosculpter\Source\obj\Debug\DeathrestBiosculptor.csproj.CoreCompileInputs.cache
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\DeathrestBiosculpter\Source\obj\Debug\DeathrestBiosculptor.dll
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\DeathrestBiosculpter\Source\obj\Debug\DeathrestBiosculptor.pdb
