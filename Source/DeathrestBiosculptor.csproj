@@ -14,7 +14,14 @@
     <OutputPath>..\Assemblies\</OutputPath>
     <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
     <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
+
+    <!-- Override RimWorldDir or RimWorldManagedDir when the game is installed elsewhere. -->
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == ''">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
+    <!-- PipeSystem must come from the installed RimWorld 1.7-compatible VNPE build. -->
+    <PipeSystemAssemblyPath Condition="'$(PipeSystemAssemblyPath)' == ''">$(RimWorldDir)\Mods\Vanilla Nutrient Paste Expanded\Assemblies\PipeSystem.dll</PipeSystemAssemblyPath>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
     <DefineConstants>TRACE;DEBUG</DefineConstants>
     <Optimize>false</Optimize>
@@ -27,22 +34,25 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
   </PropertyGroup>
+
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\References\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(RimWorldManagedDir)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\References\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(RimWorldManagedDir)\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="PipeSystem">
-      <HintPath>..\References\PipeSystem.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="VEF">
-      <HintPath>..\References\VEF.dll</HintPath>
+      <HintPath>$(PipeSystemAssemblyPath)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+
+  <Target Name="ValidateRimWorld17References" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(RimWorldManagedDir)\Assembly-CSharp.dll')" Text="RimWorld 1.7 Assembly-CSharp.dll was not found. Set RimWorldDir or RimWorldManagedDir to your RimWorld 1.7 installation." />
+    <Error Condition="!Exists('$(RimWorldManagedDir)\UnityEngine.CoreModule.dll')" Text="UnityEngine.CoreModule.dll was not found in RimWorldManagedDir." />
+    <Error Condition="!Exists('$(PipeSystemAssemblyPath)')" Text="A RimWorld 1.7-compatible PipeSystem.dll was not found. Set PipeSystemAssemblyPath to the DLL supplied by your installed VNPE version." />
+  </Target>
 </Project>
