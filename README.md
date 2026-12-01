@@ -18,9 +18,9 @@ The interface uses the vanilla Biosculpter nutrition hauling/storage system whil
 When Vanilla Nutrient Paste Expanded is installed, the PipeSystem connector can draw from its nutrient-paste network and transfer the equivalent nutrition into the native biosculpter reservoir. The project must be built against the PipeSystem assembly shipped with the installed RimWorld 1.7-compatible VNPE version.
 
 ## Building
-- Target framework: .NET Framework 4.7.2.
-- Game references: RimWorld 1.7 `Assembly-CSharp.dll` and `UnityEngine.CoreModule.dll` from `RimWorldWin64_Data/Managed`.
+- Target framework: .NET 10 (`net10.0`), matching the RimWorld 1.7 Waylith runtime.
+- Game references: `Assembly-CSharp.dll`, `UnityStubs.dll`, and `Waylith.dll` from the RimWorld 1.7 installation directory.
 - PipeSystem reference: the RimWorld 1.7-compatible `PipeSystem.dll` from VNPE.
-- The project defaults to the standard Steam installation path. Override `RimWorldDir`, `RimWorldManagedDir`, or `PipeSystemAssemblyPath` in Visual Studio/MSBuild if your installation differs.
+- The project defaults to the standard Steam Windows installation path. Override `RimWorldDir` or `PipeSystemAssemblyPath` in Visual Studio/MSBuild if your installation differs.
 
-The source and project are retargeted for 1.7, but a successful compile against the actual 1.7 game and VNPE assemblies is still required before the build can be considered verified.
+The project configuration is retargeted for 1.7. A successful compile against the actual 1.7 game and VNPE assemblies is still required before the build can be considered verified.
