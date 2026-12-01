@@ -356,7 +356,7 @@ namespace DeathrestBiosculptor
             if (Find.TickManager.TicksGame % 60 != 0) return;
 
             // Native Deathrest binding is normally assigned by the vanilla deathrest
-            // system.  Some 1.6 setups do not revisit already-built deathrest
+            // system.  Some game setups do not revisit already-built deathrest
             // facilities, however, so opportunistically perform the same native
             // BindTo operation when a valid deathrest pawn/casket is present.
             DeathrestUtil.TryAutoBindNative(parent);
@@ -509,7 +509,7 @@ namespace DeathrestBiosculptor
                 CompBiosculpterPod native = parent.TryGetComp<CompBiosculpterPod>();
                 if (native == null) return 0f;
 
-                // In RimWorld 1.6 the pod exposes NutritionLoaded.
+                // The pod may expose NutritionLoaded.
                 // RequiredNutritionRemaining belongs to the individual cycle
                 // component, not the pod itself, so using it here always
                 // reported zero nutrition on our interface.
@@ -520,7 +520,7 @@ namespace DeathrestBiosculptor
                     if (value is double d) return Mathf.Max(0f, (float)d);
                 }
 
-                // Fallback for small 1.6 revisions: the vanilla pod stores
+                // Fallback for game revisions: the vanilla pod stores
                 // liquified nutrition in a private field.
                 foreach (string name in new[] { "liquifiedNutrition", "LiquifiedNutrition" })
                 {
@@ -586,7 +586,7 @@ namespace DeathrestBiosculptor
             if (native == null) return false;
 
             // CompBiosculpterPod keeps the usable nutrition as a private
-            // liquifiedNutrition value in RimWorld 1.6.  Use the native
+            // liquifiedNutrition value in the native pod.  Use the native
             // storage value rather than maintaining a second nutrition pool.
             foreach (string name in new[] { "liquifiedNutrition", "LiquifiedNutrition" })
             {
@@ -620,7 +620,7 @@ namespace DeathrestBiosculptor
             if (ReflectionUtil.TryInvokeNumeric(native, "AddNutrition", amount))
                 return;
 
-            // Fallback for a minor 1.6 API variation.
+            // Fallback for a minor game API variation.
             foreach (string name in new[] { "liquifiedNutrition", "LiquifiedNutrition" })
             {
                 object value = ReflectionUtil.Get(native, name);
@@ -709,7 +709,7 @@ namespace DeathrestBiosculptor
             CompDeathrestBindable bindable = building.TryGetComp<CompDeathrestBindable>();
             if (bindable == null) return null;
 
-            // RimWorld 1.6 exposes the bound pawn directly on the native
+            // The native component exposes the bound pawn directly on the
             // CompDeathrestBindable as BoundPawn. Prefer the native property;
             // reflection is retained as a compatibility fallback.
             try
@@ -822,7 +822,7 @@ namespace DeathrestBiosculptor
             if (casket == null) return null;
 
             // Query the known native casket assignment component. This avoids relying
-            // on collection APIs that are not exposed by Thing in RimWorld 1.6.4850.
+            // on collection APIs that are not exposed by Thing in the target game API.
             ThingComp comp = casket.TryGetComp<CompAssignableToPawn_DeathrestCasket>();
             if (comp == null) return null;
 
